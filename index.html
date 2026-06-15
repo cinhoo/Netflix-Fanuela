@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossa História ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <header>
+        <div class="logo">NETFLIX</div>
+    </header>
+
+    <main class="container">
+
+        <h1>Quem está assistindo?</h1>
+
+        <div class="profiles">
+
+            <div class="profile" onclick="selectProfile()">
+                <img src="photos/manuela.jpg" alt="Manuela">
+                <span id="profileName">Manuela</span>
+            </div>
+
+            <div class="profile add-profile" onclick="showPlanMessage()">
+                <div class="add-box">+</div>
+                <span>Adicionar Perfil</span>
+            </div>
+
+        </div>
+
+        <button class="manage-btn" onclick="openManageProfile()">
+            GERENCIAR PERFIS
+        </button>
+
+    </main>
+
+    <!-- Modal -->
+
+    <div id="manageModal" class="modal">
+
+    <div class="modal-content">
+
+        <h2>✏️ Editar Perfil</h2>
+
+        <input
+            type="text"
+            id="newProfileName"
+            placeholder="Digite o nome"
+            maxlength="20"
+        >
+
+        <div class="modal-buttons">
+
+            <button class="save-btn" onclick="saveProfileName()">
+                Salvar
+            </button>
+
+            <button class="cancel-btn" onclick="closeManageProfile()">
+                Cancelar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <div id="modal" class="modal">
+
+        <div class="modal-content">
+
+            <h2>🚫 Acesso Negado</h2>
+
+            <p>
+                Não é permitido adicionar perfil.
+                <br><br>
+                O plano cobre apenas uma história ❤️
+            </p>
+
+            <button onclick="closeModal()">
+                Entendi
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

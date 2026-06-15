@@ -1,0 +1,457 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background:#000;
+    color:white;
+}
+
+.navbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:100;
+    padding:20px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:linear-gradient(
+        to bottom,
+        rgba(0,0,0,.8),
+        transparent
+    );
+}
+
+.logo{
+    color:#E50914;
+    font-size:2rem;
+    font-weight:800;
+}
+
+nav{
+    display:flex;
+    gap:25px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+}
+
+.profile img{
+    width:40px;
+    height:40px;
+    border-radius:4px;
+    object-fit:cover;
+}
+
+.hero{
+    height:100vh;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero-bg{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(
+        to top,
+        black,
+        transparent
+    ),
+    linear-gradient(
+        to right,
+        rgba(0,0,0,.95),
+        rgba(0,0,0,.1)
+    );
+}
+
+.hero-content{
+    position:absolute;
+    left:40px;
+    bottom:140px;
+    max-width:600px;
+    z-index:10;
+}
+
+.category{
+    letter-spacing:6px;
+    color:#cfcfcf;
+}
+
+.hero h1{
+    font-size:4rem;
+    margin-top:20px;
+}
+
+.hero p{
+    margin-top:20px;
+    font-size:1.2rem;
+    line-height:1.7;
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+    margin-top:30px;
+}
+
+.play-btn{
+    background:white;
+    border:none;
+    padding:15px 30px;
+    border-radius:4px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.info-btn{
+    background:rgba(109,109,110,.7);
+    color:white;
+    border:none;
+    padding:15px 30px;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+.episodes{
+    padding:40px;
+}
+
+.episodes h2{
+    margin-bottom:20px;
+}
+
+.episodes-row{
+    display:flex;
+    gap:15px;
+    overflow-x:auto;
+}
+
+.card{
+    min-width:250px;
+}
+
+.card img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:4px;
+}
+
+.card h3{
+    color:#E50914;
+    margin-top:10px;
+}
+
+.card p{
+    margin-top:5px;
+}
+
+@media(max-width:768px){
+
+    nav{
+        display:none;
+    }
+
+    .hero-content{
+        left:20px;
+        right:20px;
+        bottom:100px;
+    }
+
+    .hero h1{
+        font-size:2rem;
+    }
+
+    .buttons{
+        flex-direction:column;
+    }
+}
+
+.profile{
+    position:relative;
+    cursor:pointer;
+}
+
+.profile-menu{
+
+    position:absolute;
+    top:60px;
+    right:0;
+
+    width:220px;
+
+    background:#181818;
+
+    border:1px solid #333;
+
+    border-radius:6px;
+
+    overflow:hidden;
+
+    max-height:0;
+
+    opacity:0;
+
+    transition:
+        max-height .35s ease,
+        opacity .25s ease;
+
+    z-index:999;
+}
+
+.profile-menu.active{
+    max-height:200px;
+    opacity:1;
+}
+
+.profile-menu div{
+
+    padding:15px 20px;
+
+    color:white;
+
+    transition:.2s;
+
+    border-bottom:1px solid #2b2b2b;
+}
+
+.profile-menu div:last-child{
+    border-bottom:none;
+}
+
+.profile-menu div:hover{
+    background:#2b2b2b;
+}
+
+/* ==========================
+   LIQUID GLASS MODAL
+========================== */
+
+.glass-modal{
+
+    position:fixed;
+    inset:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:rgba(0,0,0,.65);
+
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:.4s ease;
+
+    z-index:99999;
+}
+
+.glass-modal.active{
+    opacity:1;
+    visibility:visible;
+}
+
+.glass-content{
+
+    position:relative;
+
+    width:90%;
+    max-width:700px;
+
+    padding:40px;
+
+    border-radius:28px;
+
+    background:
+        rgba(255,255,255,.08);
+
+    backdrop-filter:
+        blur(30px)
+        saturate(180%);
+
+    -webkit-backdrop-filter:
+        blur(30px)
+        saturate(180%);
+
+    border:
+        1px solid rgba(255,255,255,.15);
+
+    box-shadow:
+        0 8px 32px rgba(0,0,0,.35),
+        inset 0 1px 1px rgba(255,255,255,.15);
+
+    transform:
+        translateY(40px)
+        scale(.95);
+
+    transition:.4s ease;
+}
+
+.glass-modal.active .glass-content{
+
+    transform:
+        translateY(0)
+        scale(1);
+}
+
+.glass-content h2{
+
+    font-size:2rem;
+    margin-bottom:25px;
+
+    color:white;
+}
+
+.glass-content p{
+
+    color:rgba(255,255,255,.92);
+
+    line-height:1.9;
+
+    font-size:1.1rem;
+
+    font-weight:300;
+}
+
+.close-glass{
+
+    position:absolute;
+
+    top:20px;
+    right:20px;
+
+    width:40px;
+    height:40px;
+
+    border:none;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    color:white;
+
+    background:
+        rgba(255,255,255,.12);
+
+    backdrop-filter:blur(10px);
+
+    font-size:18px;
+
+    transition:.3s;
+}
+
+.close-glass:hover{
+
+    background:
+        rgba(255,255,255,.22);
+
+    transform:rotate(90deg);
+}
+
+@media(max-width:768px){
+
+    .glass-content{
+
+        padding:28px;
+        border-radius:22px;
+    }
+
+    .glass-content h2{
+        font-size:1.6rem;
+    }
+
+    .glass-content p{
+        font-size:1rem;
+        line-height:1.8;
+    }
+}
+
+.card{
+    cursor:pointer;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+/* ==========================
+   VIDEO PLAYER
+========================== */
+
+.video-modal{
+
+    position:fixed;
+    inset:0;
+
+    display:none;
+    justify-content:center;
+    align-items:center;
+
+    background:rgba(0,0,0,.95);
+
+    z-index:999999;
+}
+
+.video-modal.active{
+    display:flex;
+}
+
+.video-container{
+
+    width:90%;
+    max-width:1200px;
+
+    position:relative;
+}
+
+.video-container video{
+
+    width:100%;
+    max-height:85vh;
+
+    border-radius:10px;
+    background:black;
+}
+
+.close-video{
+
+    position:absolute;
+
+    top:-50px;
+    right:0;
+
+    width:40px;
+    height:40px;
+
+    border:none;
+    border-radius:50%;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    color:white;
+
+    background:rgba(255,255,255,.15);
+}

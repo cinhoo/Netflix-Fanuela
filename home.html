@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nossa História ❤️</title>
+
+<link rel="stylesheet" href="home.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<div id="videoModal" class="video-modal">
+
+    <div class="video-container">
+
+        <button class="close-video" onclick="closeVideoModal()">
+            ✕
+        </button>
+
+        <video
+            id="episodeVideo"
+            controls
+            autoplay
+            playsinline
+        >
+        </video>
+
+    </div>
+
+</div>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        NETFLIX
+    </div>
+
+    <nav>
+
+        <a href="#">Início</a>
+        <a href="#historia">Nossa História</a>
+        <a href="#momentos">Momentos</a>
+        <a href="#episodios">Episódios</a>
+        <a href="#galeria">Galeria</a>
+
+    </nav>
+
+    <div class="profile" onclick="toggleProfileMenu(event)">
+
+    <img src="photos/manuela.jpg" alt="Manuela">
+
+    <div id="profileMenu" class="profile-menu">
+
+        <div onclick="changeProfile()">
+            Trocar de Perfil
+        </div>
+
+        <div onclick="openSac()">
+            SAC
+        </div>
+
+    </div>
+
+</div>
+
+</header>
+
+<section class="hero">
+
+    <div class="overlay"></div>
+
+    <img
+        src="photos/Capa.jpeg"
+        class="hero-bg"
+    >
+
+    <div class="hero-content">
+
+        <span class="category">
+            NOSSA HISTÓRIA
+        </span>
+
+        <h1>
+            O melhor capítulo
+            da minha vida ❤️
+        </h1>
+
+        <p>
+            Um amor verdadeiro não é sobre os momentos
+            inesquecíveis, mas sobre escolher a mesma
+            pessoa todos os dias.
+        </p>
+
+        <div class="buttons">
+
+            <button class="play-btn">
+                ▶ Assistir à nossa história
+            </button>
+
+            <button class="info-btn" onclick="openStoryModal()">
+                 ⓘ Saiba mais
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="episodios" class="episodes">
+
+    <h2>Continue assistindo: nossa história</h2>
+
+    <div class="episodes-row">
+
+        <div class="card" onclick="openVideoModal('photos/ep1.mp4')">
+    <img src="photos/ep1.jpeg">
+    <h3>EPISÓDIO 1</h3>
+    <p>O primeiro olhar</p>
+</div>
+
+<div class="card" onclick="openVideoModal('photos/ep2.mp4')">
+    <img src="photos/ep2.jpeg">
+    <h3>EPISÓDIO 2</h3>
+    <p>O começo de tudo</p>
+</div>
+
+<div class="card" onclick="openVideoModal('photos/ep3.mp4')">
+    <img src="photos/ep3.jpeg">
+    <h3>EPISÓDIO 3</h3>
+    <p>Momentos inesquecíveis</p>
+</div>
+
+        <div class="card" onclick="openEpisode4Modal()">
+    <img src="photos/ep4.jpeg">
+    <h3>EPISÓDIO 4</h3>
+    <p>Crescendo juntos</p>
+    </div>
+
+    </div>
+
+</section>
+
+<script src="home.js"></script>
+
+    <div id="storyModal" class="glass-modal">
+
+        <div class="glass-content">
+
+            <button class="close-glass" onclick="closeStoryModal()">
+            ✕
+            </button>
+
+                <h2>Nossa História ❤️</h2>
+
+                <p>
+                Uma aposta inocente. Dois caminhos que se cruzam.
+
+                <br><br>
+
+                Entre escadas, conversas, acidentes, risadas e olhares
+                silenciosos, nasce uma conexão inesperada.
+
+                <br><br>
+
+                Aos poucos, aquilo que parecia apenas amizade se transforma
+                em um amor profundo, construído nos pequenos detalhes do dia a dia.
+
+                <br><br>
+
+                Uma história sobre encontrar, sem procurar,
+                a pessoa que muda tudo apenas por existir.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div id="episode4Modal" class="glass-modal">
+
+    <div class="glass-content">
+
+        <button class="close-glass" onclick="closeEpisode4Modal()">
+            ✕
+        </button>
+
+        <h2>🎬 Episódio 4 — Em Produção</h2>
+
+        <p>
+            Algumas histórias são escritas antes de acontecer.
+            A nossa não.
+
+            <br><br>
+
+            Estamos vivendo cada capítulo intensamente,
+            transformando sonhos em planos e planos em memórias.
+
+            <br><br>
+
+            Volte em breve para acompanhar os próximos episódios. ❤️
+        </p>
+
+    </div>
+
+</div>
+
+
+</body>
+</html>
